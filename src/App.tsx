@@ -110,7 +110,7 @@ function AppRoutes() {
         path="/definir-senha" 
         element={
           currentUser && !loading
-            ? (currentUser.status === 'pending' ? <DefinirSenha /> : <Navigate to="/dashboard" replace />)
+            ? <DefinirSenha />
             : <Navigate to="/login" replace />
         } 
       />

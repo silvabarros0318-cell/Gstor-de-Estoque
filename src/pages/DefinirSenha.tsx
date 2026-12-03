@@ -9,15 +9,10 @@ export default function DefinirSenha() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const { updatePassword, currentUser } = useApp();
+  const { updatePassword, currentUser, passwordRecovery } = useApp();
   const { showToast } = useToast();
   const navigate = useNavigate();
-
-  // Redireciona de volta ao dashboard se não for mais "pending"
-  if (currentUser && currentUser.status !== 'pending') {
-    navigate('/dashboard', { replace: true });
-    return null;
-  }
+  const isPasswordReset = passwordRecovery || currentUser?.status !== 'pending';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,9 +46,13 @@ export default function DefinirSenha() {
           <div className="login-logo" style={{ display: 'inline-flex', marginBottom: '1rem' }}>
             <Package size={40} color="var(--primary-500)" />
           </div>
-          <h1 className="login-title" style={{ fontSize: '1.5rem', fontWeight: 700 }}>Definir Senha</h1>
+          <h1 className="login-title" style={{ fontSize: '1.5rem', fontWeight: 700 }}>
+            {isPasswordReset ? 'Redefinir Senha' : 'Definir Senha'}
+          </h1>
           <p className="login-subtitle" style={{ fontSize: '0.9rem', color: 'var(--neutral-500)', marginTop: '0.5rem' }}>
-            Bem-vindo(a) ao Gestor de Estoque! Como este é seu primeiro acesso, por favor crie uma senha segura para sua conta.
+            {isPasswordReset
+              ? 'Crie uma nova senha segura para acessar sua conta.'
+              : 'Bem-vindo(a) ao Gestor de Estoque! Como este é seu primeiro acesso, por favor crie uma senha segura para sua conta.'}
           </p>
         </div>
 

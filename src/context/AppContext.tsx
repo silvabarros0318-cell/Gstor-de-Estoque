@@ -17,6 +17,7 @@ import type {
 interface AppState {
   sessionLoading: boolean; // aguardando verificação inicial de sessão
   loading: boolean;        // aguardando carregamento dos dados do usuário
+  passwordRecovery: boolean;
   currentUser: User | null;
   session: Session | null;
   users: User[];
@@ -69,6 +70,7 @@ const DEFAULT_SETTINGS: Settings = {
 const INITIAL_STATE: AppState = {
   sessionLoading: true,
   loading: false,
+  passwordRecovery: false,
   currentUser: null,
   session: null,
   users: [],
@@ -275,6 +277,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           sessionLoading: false,
           loading: false,
         }));
+      } else if (event === 'PASSWORD_RECOVERY' && session) {
+        set(prev => ({ ...prev, session, passwordRecovery: true }));
       } else if (event === 'TOKEN_REFRESHED' && session) {
         // Apenas atualizar a sessão sem recarregar todos os dados
         set(prev => ({ ...prev, session }));
@@ -556,8 +560,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       // Update local state
       setState(prev => prev.currentUser ? {
         ...prev,
+        passwordRecovery: false,
         currentUser: { ...prev.currentUser, status: 'active' }
-      } : prev);
+      } : { ...prev, passwordRecovery: false });
 
       return { success: true };
     } catch (error: any) {

@@ -79,7 +79,7 @@ export default function LoginPage() {
       setLoading(true);
       setError('');
       const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: 'https://gstor-de-estoque.vercel.app/'
+        redirectTo: `${window.location.origin}/definir-senha`
       });
       setLoading(false);
 
